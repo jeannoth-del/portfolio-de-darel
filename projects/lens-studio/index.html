@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens Studio - Photographe Professionnel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a1a',
+                        accent: '#d4af37',
+                        light: '#f5f5f5',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        .gallery-item { break-inside: avoid; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-primary text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold tracking-wider">LENS STUDIO</a>
+                <div class="hidden md:flex space-x-10">
+                    <a href="#accueil" class="text-gray-300 hover:text-accent transition">Accueil</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-accent transition">Portfolio</a>
+                    <a href="#services" class="text-gray-300 hover:text-accent transition">Services</a>
+                    <a href="#apropos" class="text-gray-300 hover:text-accent transition">À Propos</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent transition">Contact</a>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-primary border-t border-white/10">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#accueil" class="block text-gray-300 hover:text-accent">Accueil</a>
+                <a href="#portfolio" class="block text-gray-300 hover:text-accent">Portfolio</a>
+                <a href="#services" class="block text-gray-300 hover:text-accent">Services</a>
+                <a href="#apropos" class="block text-gray-300 hover:text-accent">À Propos</a>
+                <a href="#contact" class="block text-gray-300 hover:text-accent">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary via-primary/90 to-primary"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <p class="text-accent tracking-widest uppercase text-sm mb-6">Photographe Professionnel</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                Capturer l'instant,<br>
+                <span class="text-accent">immortaliser l'émotion</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+                Spécialisé dans la photographie de portrait, mariage et événements. 
+                Basé à Dakar, disponible partout dans le monde.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#portfolio" class="bg-accent text-primary px-8 py-4 font-semibold hover:bg-white transition">Voir mon portfolio</a>
+                <a href="#contact" class="border border-white/30 px-8 py-4 font-semibold hover:bg-white/10 transition">Me contacter</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="text-4xl md:text-5xl font-bold text-accent mb-2">10+</p>
+                    <p class="text-gray-400">Années d'expérience</p>
+                </div>
+                <div>
+                    <p class="text-4xl md:text-5xl font-bold text-accent mb-2">500+</p>
+                    <p class="text-gray-400">Séances réalisées</p>
+                </div>
+                <div>
+                    <p class="text-4xl md:text-5xl font-bold text-accent mb-2">200+</p>
+                    <p class="text-gray-400">Mariages capturés</p>
+                </div>
+                <div>
+                    <p class="text-4xl md:text-5xl font-bold text-accent mb-2">50K+</p>
+                    <p class="text-gray-400">Photos livrées</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent tracking-widest uppercase text-sm mb-4">Portfolio</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Mes Dernières Créations</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Chaque photo raconte une histoire unique. Découvrez mes travaux les plus récents.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterGallery('all')" class="filter-btn active px-6 py-2 border border-white/30 rounded-full hover:bg-accent hover:text-primary hover:border-accent transition" data-filter="all">Tous</button>
+                <button onclick="filterGallery('portrait')" class="filter-btn px-6 py-2 border border-white/30 rounded-full hover:bg-accent hover:text-primary hover:border-accent transition" data-filter="portrait">Portrait</button>
+                <button onclick="filterGallery('mariage')" class="filter-btn px-6 py-2 border border-white/30 rounded-full hover:bg-accent hover:text-primary hover:border-accent transition" data-filter="mariage">Mariage</button>
+                <button onclick="filterGallery('evenement')" class="filter-btn px-6 py-2 border border-white/30 rounded-full hover:bg-accent hover:text-primary hover:border-accent transition" data-filter="evenement">Événement</button>
+                <button onclick="filterGallery('nature')" class="filter-btn px-6 py-2 border border-white/30 rounded-full hover:bg-accent hover:text-primary hover:border-accent transition" data-filter="nature">Nature</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4" id="gallery">
+                <!-- Portrait 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-purple-900 to-pink-800 flex items-center justify-center">
+                        <span class="text-6xl"><img src="belle.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Portrait Élégance</span>
+                    </div>
+                </div>
+
+                <!-- Mariage 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="mariage" onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-rose-400 to-red-600 flex items-center justify-center">
+                        <span class="text-6xl"><img src="mariage.png" alt="" width="100%"></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Mariage Royal</span>
+                    </div>
+                </div>
+
+                <!-- Événement 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="evenement" onclick="openLightbox(this)">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-blue-900 to-cyan-800 flex items-center justify-center">
+                        <span class="text-6xl"><img src="even.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Soirée Corporate</span>
+                    </div>
+                </div>
+
+                <!-- Nature 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="nature" onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-green-600 to-emerald-800 flex items-center justify-center">
+                        <span class="text-6xl"><img src="nature.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Nature Sauvage</span>
+                    </div>
+                </div>
+
+                <!-- Portrait 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-amber-600 to-orange-800 flex items-center justify-center">
+                        <span class="text-6xl"><img src="fille.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Portrait Intense</span>
+                    </div>
+                </div>
+
+                <!-- Mariage 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="mariage" onclick="openLightbox(this)">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-pink-400 to-rose-600 flex items-center justify-center">
+                        <span class="text-6xl"><img src="maria.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Moment Magique</span>
+                    </div>
+                </div>
+
+                <!-- Événement 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="evenement" onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center">
+                        <span class="text-6xl"><img src="soir.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Concert Live</span>
+                    </div>
+                </div>
+
+                <!-- Nature 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="nature" onclick="openLightbox(this)">
+                    <div class="aspect-[3/4] bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center">
+                        <span class="text-6xl"><img src="nature.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Coucher de Soleil</span>
+                    </div>
+                </div>
+
+                <!-- Portrait 3 -->
+                <div class="gallery-item group relative overflow-hidden rounded-lg cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-red-500 to-pink-700 flex items-center justify-center">
+                        <span class="text-6xl"><img src="fille.png" alt=""></span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-accent text-lg font-semibold">Portrait Famille</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent tracking-widest uppercase text-sm mb-4">Services</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Mes Prestations</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Des services professionnels adaptés à vos besoins.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-accent/50 transition group">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent/30 transition">
+                        <span class="text-3xl">👤</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Portrait</h3>
+                    <p class="text-gray-400 mb-6">Séances portrait en studio ou en extérieur. Retouches professionnelles incluses.</p>
+                    <ul class="text-gray-500 space-y-2 text-sm">
+                        <li>✓ 1 heure de shooting</li>
+                        <li>✓ 20 photos retouchées</li>
+                        <li>✓ 2 tenues</li>
+                        <li>✓ Livraison sous 7 jours</li>
+                    </ul>
+                    <p class="text-accent text-xl font-bold mt-6">à partir de 50 000 FCFA</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-accent/50 transition group">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent/30 transition">
+                        <span class="text-3xl">💒</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Mariage</h3>
+                    <p class="text-gray-400 mb-6">Couverture complète de votre jour J. Des préparatifs à la soirée.</p>
+                    <ul class="text-gray-500 space-y-2 text-sm">
+                        <li>✓ 8 heures de couverture</li>
+                        <li>✓ 300+ photos retouchées</li>
+                        <li>✓ Album photo premium</li>
+                        <li>✓ Galerie en ligne privée</li>
+                    </ul>
+                    <p class="text-accent text-xl font-bold mt-6">à partir de 300 000 FCFA</p>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-accent/50 transition group">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent/30 transition">
+                        <span class="text-3xl">🎉</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Événement</h3>
+                    <p class="text-gray-400 mb-6">Couverture de vos événements professionnels et privés.</p>
+                    <ul class="text-gray-500 space-y-2 text-sm">
+                        <li>✓ 4 heures minimum</li>
+                        <li>✓ 100+ photos retouchées</li>
+                        <li>✓ Photos en direct disponibles</li>
+                        <li>✓ Livraison express possible</li>
+                    </ul>
+                    <p class="text-accent text-xl font-bold mt-6">à partir de 150 000 FCFA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-accent tracking-widest uppercase text-sm mb-4">À Propos</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Passionné par l'art de la photographie</h2>
+                    <p class="text-gray-400 mb-6 text-lg">
+                        Photographe professionnel basé à Dakar, je capture les moments les plus précieux de votre vie depuis plus de 10 ans.
+                    </p>
+                    <p class="text-gray-400 mb-6">
+                        Mon approche est simple : créer des images authentiques qui racontent votre histoire. Que ce soit pour un portrait, un mariage ou un événement corporate, je m'engage à livrer des photos qui dépassent vos attentes.
+                    </p>
+                    <p class="text-gray-400 mb-8">
+                        J'utilise du matériel professionnel de dernière génération et des techniques de retouche avancées pour garantir la meilleure qualité.
+                    </p>
+                    <div class="flex gap-8">
+                        <div>
+                            <p class="text-3xl font-bold text-accent">Canon</p>
+                            <p class="text-gray-500 text-sm">Équipement pro</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-accent">Lightroom</p>
+                            <p class="text-gray-500 text-sm">Retouche pro</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-accent">24h</p>
+                            <p class="text-gray-500 text-sm">Réponse rapide</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl flex items-center justify-center">
+                        <span class="text-9xl">📷</span>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-accent text-primary p-6 rounded-2xl">
+                        <p class="text-4xl font-bold">10+</p>
+                        <p class="text-sm">Années d'expérience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent tracking-widest uppercase text-sm mb-4">Témoignages</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Ce que disent mes clients</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-primary border border-white/10 p-8 rounded-2xl">
+                    <div class="text-accent text-xl mb-4">★★★★★</div>
+                    <p class="text-gray-300 mb-6">"Des photos magnifiques qui ont immortalisé notre mariage. Un professionnel à l'écoute et très talentueux !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                            <span class="text-xl">👰🏾</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Aïcha M.</p>
+                            <p class="text-gray-500 text-sm">Mariée</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-primary border border-white/10 p-8 rounded-2xl">
+                    <div class="text-accent text-xl mb-4">★★★★★</div>
+                    <p class="text-gray-300 mb-6">"Séance portrait exceptionnelle. Les photos dépassent mes attentes. Je recommande vivement !"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center">
+                            <span class="text-xl">👨🏾‍💼</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Moussa D.</p>
+                            <p class="text-gray-500 text-sm">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-primary border border-white/10 p-8 rounded-2xl">
+                    <div class="text-accent text-xl mb-4">★★★★★</div>
+                    <p class="text-gray-300 mb-6">"Excellent travail pour notre événement corporate. Photos livrées rapidement et qualité irréprochable."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
+                            <span class="text-xl">👩🏾‍💼</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Fatou K.</p>
+                            <p class="text-gray-500 text-sm">Directrice Marketing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <p class="text-accent tracking-widest uppercase text-sm mb-4">Contact</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Travaillons ensemble</h2>
+                    <p class="text-gray-400 mb-8">
+                        Prêt à immortaliser vos moments précieux ? Contactez-moi pour discuter de votre projet.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">📍</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Adresse</p>
+                                <p>Ouest Foire, Dakar, Sénégal</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">📞</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Téléphone</p>
+                                <p>+221 77 123 45 67</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">✉️</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Email</p>
+                                <p>contact@lensstudio.sn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="bg-white/5 border border-white/10 p-8 rounded-2xl" onsubmit="handleContact(event)">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Nom</label>
+                            <input type="text" required class="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 focus:border-accent focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" required class="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 focus:border-accent focus:outline-none transition">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm text-gray-400 mb-2">Type de prestation</label>
+                        <select required class="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 focus:border-accent focus:outline-none transition">
+                            <option value="">Sélectionner</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="mariage">Mariage</option>
+                            <option value="evenement">Événement</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm text-gray-400 mb-2">Message</label>
+                        <textarea rows="4" required class="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 focus:border-accent focus:outline-none transition resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent text-primary py-4 rounded-lg font-semibold hover:bg-white transition">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-2xl font-bold tracking-wider">LENS STUDIO</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-400 hover:text-accent transition">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition">Facebook</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition">LinkedIn</a>
+                </div>
+                <p class="text-gray-500 text-sm">&copy; 2024 Lens Studio. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/95 z-[3000] hidden items-center justify-center" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white text-4xl hover:text-accent transition">×</button>
+        <div class="max-w-5xl max-h-[90vh] p-4" onclick="event.stopPropagation()">
+            <div id="lightboxContent" class="text-center">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

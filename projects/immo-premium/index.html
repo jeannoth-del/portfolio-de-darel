@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImmoPremium - Agence Immobilière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#7c3aed',
+                        accent: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%); }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">ImmoPremium</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-gray-700 hover:text-primary transition">Accueil</a>
+                    <a href="#proprietes" class="text-gray-700 hover:text-primary transition">Propriétés</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition">Services</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition">Contact</a>
+                </div>
+                <a href="#contact" class="gradient-bg text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">Nous contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="pt-32 pb-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">Trouvez la maison de vos rêves</h1>
+                    <p class="text-xl text-blue-100 mb-8">ImmoPremium vous accompagne dans la recherche de votre bien immobilier idéal au Sénégal.</p>
+                    <div class="flex gap-4">
+                        <a href="#proprietes" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:shadow-lg transition">Voir les propriétés</a>
+                        <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">Estimation gratuite</a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                        <div class="grid grid-cols-2 gap-6 text-center text-white">
+                            <div>
+                                <p class="text-4xl font-bold">500+</p>
+                                <p class="text-blue-200">Biens vendus</p>
+                            </div>
+                            <div>
+                                <p class="text-4xl font-bold">98%</p>
+                                <p class="text-blue-200">Clients satisfaits</p>
+                            </div>
+                            <div>
+                                <p class="text-4xl font-bold">15+</p>
+                                <p class="text-blue-200">Années d'expérience</p>
+                            </div>
+                            <div>
+                                <p class="text-4xl font-bold">200+</p>
+                                <p class="text-blue-200">Biens disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="py-10 -mt-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-xl p-6">
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Type de bien</label>
+                        <select id="propertyType" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Tous les types</option>
+                            <option value="appartement">Appartement</option>
+                            <option value="villa">Villa</option>
+                            <option value="terrain">Terrain</option>
+                            <option value="bureau">Bureau</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Localisation</label>
+                        <select id="location" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Toutes les zones</option>
+                            <option value="almadies">Les Almadies</option>
+                            <option value="ouest-foire">Ouest Foire</option>
+                            <option value="plateau">Plateau</option>
+                            <option value="mermoz">Mermoz</option>
+                            <option value="sacre-coeur">Sacré-Cœur</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Budget max</label>
+                        <select id="budget" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Tous les budgets</option>
+                            <option value="50000000">50 000 000 FCFA</option>
+                            <option value="100000000">100 000 000 FCFA</option>
+                            <option value="200000000">200 000 000 FCFA</option>
+                            <option value="500000000">500 000 000 FCFA</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="searchProperties()" class="w-full gradient-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Rechercher</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="proprietes" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Nos Propriétés</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez notre sélection de biens immobiliers soigneusement choisis pour vous.</p>
+            </div>
+
+            <div id="propertiesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="villa" data-location="almadies" data-price="350000000">
+                    <div class="h-64 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                        <span class="text-6xl">🏡</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Villa de Luxe</h3>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">À vendre</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Les Almadies, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>🛏️ 5 chambres</span>
+                            <span>🚿 4 salles de bain</span>
+                            <span>📐 450 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">350 000 000 FCFA</p>
+                            <button onclick="showPropertyDetails('villa-luxe')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="appartement" data-location="plateau" data-price="85000000">
+                    <div class="h-64 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+                        <span class="text-6xl">🏢</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Appartement Moderne</h3>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">À louer</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Plateau, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>🛏️ 3 chambres</span>
+                            <span>🚿 2 salles de bain</span>
+                            <span>📐 120 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">85 000 000 FCFA</p>
+                            <button onclick="showPropertyDetails('appartement-moderne')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="terrain" data-location="ouest-foire" data-price="45000000">
+                    <div class="h-64 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center">
+                        <span class="text-6xl">🌳</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Terrain Constructible</h3>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">À vendre</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Ouest Foire, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>📐 800 m²</span>
+                            <span>✅ Titré</span>
+                            <span>💧 Viabilisé</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">45 000 000 FCFA</p>
+                            <button onclick="showPropertyDetails('terrain')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 4 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="villa" data-location="mermoz" data-price="280000000">
+                    <div class="h-64 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+                        <span class="text-6xl">🏠</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Villa Familiale</h3>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">À vendre</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Mermoz, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>🛏️ 4 chambres</span>
+                            <span>🚿 3 salles de bain</span>
+                            <span>📐 320 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">280 000 000 FCFA</p>
+                            <button onclick="showPropertyDetails('villa-familiale')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 5 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="bureau" data-location="plateau" data-price="150000000">
+                    <div class="h-64 bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center">
+                        <span class="text-6xl">🏬</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Bureaux Premium</h3>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">À louer</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Plateau, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>🪑 10 bureaux</span>
+                            <span>🚿 4 salles de bain</span>
+                            <span>📐 350 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">150 000 000 FCFA/an</p>
+                            <button onclick="showPropertyDetails('bureaux')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 6 -->
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition" data-type="appartement" data-location="sacre-coeur" data-price="65000000">
+                    <div class="h-64 bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center">
+                        <span class="text-6xl">🏘️</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Studio Meublé</h3>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">À louer</span>
+                        </div>
+                        <p class="text-gray-500 mb-4">📍 Sacré-Cœur, Dakar</p>
+                        <div class="flex gap-4 mb-4 text-sm text-gray-600">
+                            <span>🛏️ 1 chambre</span>
+                            <span>🚿 1 salle de bain</span>
+                            <span>📐 45 m²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-primary">65 000 000 FCFA</p>
+                            <button onclick="showPropertyDetails('studio')" class="text-primary hover:text-secondary font-medium">Détails →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Nos Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Des solutions complètes pour tous vos besoins immobiliers.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🔍</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Recherche de biens</h3>
+                    <p class="text-gray-600">Nous trouvons le bien idéal correspondant à vos critères et votre budget.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">💰</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Estimation gratuite</h3>
+                    <p class="text-gray-600">Obtenez une estimation précise de la valeur de votre bien immobilier.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">📝</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Conseil juridique</h3>
+                    <p class="text-gray-600">Accompagnement complet dans vos démarches administratives et juridiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Contactez-nous</h2>
+                    <p class="text-gray-600 mb-8">Notre équipe d'experts est à votre disposition pour vous accompagner dans votre projet immobilier.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                                <span class="text-xl">📍</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">Adresse</p>
+                                <p class="text-gray-600">123 Avenue du Général de Gaulle, Plateau, Dakar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                                <span class="text-xl">📞</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">Téléphone</p>
+                                <p class="text-gray-600">+221 33 123 45 67</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                                <span class="text-xl">✉️</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">Email</p>
+                                <p class="text-gray-600">contact@immopremium.sn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                                <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
+                                <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full gradient-bg text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">ImmoPremium</h3>
+                    <p class="text-gray-400">Votre partenaire immobilier de confiance au Sénégal depuis 2009.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#accueil" class="hover:text-white transition">Accueil</a></li>
+                        <li><a href="#proprietes" class="hover:text-white transition">Propriétés</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Achat</li>
+                        <li>Vente</li>
+                        <li>Location</li>
+                        <li>Estimation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Suivez-nous</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">📘</a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">📸</a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ImmoPremium. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

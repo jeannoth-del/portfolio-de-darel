@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afro Skin - Beauté Naturelle pour Femmes Noires</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="announcement-bar">
+            🌟 Livraison gratuite à Dakar pour toute commande supérieure à 25 000 FCFA
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="logo">Afro Skin</a>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#produits">Nos Produits</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#avis">Avis</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        🛒 <span class="cart-count">0</span>
+                    </button>
+                    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">✨ 100% Naturel</span>
+            <h1>Révélez votre beauté naturelle</h1>
+            <p class="hero-subtitle">Des soins premium spécialement conçus pour sublimer la peau noire</p>
+            <p class="hero-description">Formules enrichies en beurre de karité, huile de baobab et ingrédients africains authentiques pour une peau éclatante et nourrie.</p>
+            <div class="hero-buttons">
+                <a href="#produits" class="btn-primary">Découvrir nos produits</a>
+                <a href="#apropos" class="btn-secondary">Notre histoire</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-visual">✨🌺</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <span class="feature-icon">🌿</span>
+                    <h3>100% Naturel</h3>
+                    <p>Ingrédients bio et naturels, sans produits chimiques nocifs</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🖤</span>
+                    <h3>Spécial Peau Noire</h3>
+                    <p>Formulés spécialement pour les besoins de la peau noire</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🌍</span>
+                    <h3>Fait en Afrique</h3>
+                    <p>Produits fabriqués au Sénégal avec amour</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🐰</span>
+                    <h3>Cruelty Free</h3>
+                    <p>Jamais testé sur les animaux</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos Produits</h2>
+                <p>Une gamme complète pour prendre soin de votre peau au quotidien</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-id="1" data-name="Crème Hydratante Éclat" data-price="15000">
+                    <div class="product-badge">Bestseller</div>
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3>Crème Hydratante Éclat</h3>
+                        <p class="product-desc">Hydratation intense 24h avec beurre de karité</p>
+                        <div class="product-meta">
+                            <span class="product-price">15 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(1, 'Crème Hydratante Éclat', 15000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-id="2" data-name="Sérum Anti-Taches" data-price="22000">
+                    <div class="product-image">💧</div>
+                    <div class="product-info">
+                        <h3>Sérum Anti-Taches</h3>
+                        <p class="product-desc">Éclaircit et unifie le teint naturellement</p>
+                        <div class="product-meta">
+                            <span class="product-price">22 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(2, 'Sérum Anti-Taches', 22000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-id="3" data-name="Huile de Baobab" data-price="18000">
+                    <div class="product-badge">Nouveau</div>
+                    <div class="product-image">🫒</div>
+                    <div class="product-info">
+                        <h3>Huile de Baobab</h3>
+                        <p class="product-desc">Huile précieuse pour une peau souple et lumineuse</p>
+                        <div class="product-meta">
+                            <span class="product-price">18 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(3, 'Huile de Baobab', 18000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-id="4" data-name="Masque Argile Africaine" data-price="12000">
+                    <div class="product-image">🧖‍♀️</div>
+                    <div class="product-info">
+                        <h3>Masque Argile Africaine</h3>
+                        <p class="product-desc">Purifie et resserre les pores</p>
+                        <div class="product-meta">
+                            <span class="product-price">12 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(4, 'Masque Argile Africaine', 12000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-id="5" data-name="Lotion Corporelle" data-price="20000">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3>Lotion Corporelle</h3>
+                        <p class="product-desc">Nourrit et adoucit la peau du corps</p>
+                        <div class="product-meta">
+                            <span class="product-price">20 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(5, 'Lotion Corporelle', 20000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-id="6" data-name="Kit Routine Complète" data-price="75000">
+                    <div class="product-badge">-20%</div>
+                    <div class="product-image">🎁</div>
+                    <div class="product-info">
+                        <h3>Kit Routine Complète</h3>
+                        <p class="product-desc">Tous nos essentiels dans un coffret cadeau</p>
+                        <div class="product-meta">
+                            <span class="product-price"><del>95 000</del> 75 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart(6, 'Kit Routine Complète', 75000)">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-visual">🌺🌍</div>
+                </div>
+                <div class="about-content">
+                    <h2>Notre Histoire</h2>
+                    <p>Afro Skin est née d'une vision : créer des produits de beauté qui célèbrent et subliment la peau noire. Fondée à Dakar en 2020, notre marque s'engage à utiliser les meilleurs ingrédients naturels africains.</p>
+                    <p>Nous croyons que chaque femme mérite de se sentir belle dans sa peau. C'est pourquoi nous avons développé des formules adaptées aux besoins spécifiques de la peau noire.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Clientes satisfaites</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Produits naturels</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4.9★</span>
+                            <span class="stat-label">Note moyenne</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="avis" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ce que disent nos clientes</h2>
+                <p>Découvrez les avis de femmes qui ont transformé leur routine beauté</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"La crème hydratante a complètement changé ma peau ! Elle est maintenant plus douce et éclatante que jamais."</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👩🏾</span>
+                        <div>
+                            <p class="author-name">Aminata D.</p>
+                            <p class="author-location">Dakar, Sénégal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Enfin des produits conçus pour ma peau ! Le sérum anti-taches fonctionne vraiment. Je recommande à 100%."</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👩🏿</span>
+                        <div>
+                            <p class="author-name">Fatou K.</p>
+                            <p class="author-location">Abidjan, Côte d'Ivoire</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"J'adore l'huile de baobab ! Elle sent divinement bon et ma peau l'absorbe parfaitement."</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👩🏽</span>
+                        <div>
+                            <p class="author-name">Marie L.</p>
+                            <p class="author-location">Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Contactez-nous</h2>
+                    <p>Une question ? Notre équipe est là pour vous aider !</p>
+                    <div class="info-items">
+                        <div class="info-item">
+                            <span>📍</span>
+                            <p>123 Rue des Cosmétiques, Ouest Foire, Dakar</p>
+                        </div>
+                        <div class="info-item">
+                            <span>📞</span>
+                            <p>+221 77 123 45 67</p>
+                        </div>
+                        <div class="info-item">
+                            <span>✉️</span>
+                            <p>contact@afroskin.sn</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" required placeholder="Votre nom">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required placeholder="votre@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" required placeholder="Votre message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Afro Skin</h3>
+                    <p>Beauté naturelle pour femmes noires</p>
+                    <div class="social-links">
+                        <a href="#">📸</a>
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <a href="#accueil">Accueil</a>
+                    <a href="#produits">Produits</a>
+                    <a href="#apropos">À Propos</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Aide</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Livraison</a>
+                    <a href="#">Retours</a>
+                    <a href="#">CGV</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Inscrivez-vous pour recevoir nos offres exclusives</p>
+                    <form onsubmit="handleNewsletter(event)">
+                        <input type="email" placeholder="Votre email" required>
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Afro Skin. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Votre Panier</h3>
+                <button onclick="toggleCart()" class="close-cart">×</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart">Votre panier est vide</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Passer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
